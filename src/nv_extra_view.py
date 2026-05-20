@@ -26,7 +26,7 @@ class Plugin(PluginBase):
     API_VERSION = '5.6'
     DESCRIPTION = 'Text viewer popup'
     URL = 'https://github.com/peter88213/nv_extra_view'
-    HELP_URL = f'{_("https://peter88213.github.io/nvhelp-en")}/nv_extra_view'
+    HELP_URL = _('https://peter88213.github.io/nv_extra_view/help/')
 
     FEATURE = _('Detach text viewer')
 
