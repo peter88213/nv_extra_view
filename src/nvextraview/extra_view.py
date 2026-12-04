@@ -18,7 +18,6 @@ class ExtraView(ContentsViewer):
         self._ui = view
         self._ctrl = controller
         self.popup = tk.Toplevel()
-        self.prefs = self._ctrl.get_preferences()
         self.pluginPrefs = prefs
         self.popup.geometry(self.pluginPrefs['window_geometry'])
         self.popup.lift()
@@ -26,7 +25,12 @@ class ExtraView(ContentsViewer):
         self.popup.protocol("WM_DELETE_WINDOW", self.on_close_viewer)
         if PLATFORM != 'win':
             self.popup.bind(KEYS.QUIT_PROGRAM[0], self.on_quit)
-        ContentsViewer.__init__(self, self.popup, model, controller)
+        ContentsViewer.__init__(
+            self, 
+            self.popup, 
+            model, 
+            self._ctrl.get_preferences()
+        )
         self._mdl.add_observer(self)
         self.refresh()
         self.isOpen = True
